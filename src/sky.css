@@ -62,3 +62,7 @@
   .sky-tw, .sky-active .sky-ring, .sky-born .sky-ring, .sky-born .sky-anim, .sky-line path { animation: none; }
   .sky-star { transition: none; }
 }
+
+/* phone: an airy idle sky; quieter words get their label in the close-up */
+.sky-compact:not(.sky-speaking) .sky-t0:not(.sky-taught) .sky-word,
+.sky-compact:not(.sky-speaking) .sky-t1:not(.sky-taught) .sky-word { display: none; }

@@ -45,18 +45,20 @@ function backdrop(w: number, h: number) {
   s += '<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2564b"/><stop offset=".5" stop-color="#e26a9f"/><stop offset="1" stop-color="#c8a0f5"/></linearGradient></defs>'
   const R = (x: number, y: number, rw: number, rh: number, fill = 'url(#g)') =>
     `<rect x="${x.toFixed(0)}" y="${y.toFixed(0)}" width="${rw.toFixed(0)}" height="${rh.toFixed(0)}" fill="${fill}"/>`
+  s += '<g opacity=".16">'
   if (tall) {
-    s += R(w * 0.74, h * 0.36, w * 0.36, h * 0.26)
-    s += R(-w * 0.1, h * 0.7, w * 0.42, h * 0.09)
-    s += R(w * 0.14, h * 0.4, w * 0.16, h * 0.07, '#bfe3f2')
+    s += R(w * 0.86, h * 0.4, w * 0.2, h * 0.2)
+    s += R(-w * 0.1, h * 0.72, w * 0.3, h * 0.07)
+    s += R(w * 0.06, h * 0.4, w * 0.14, h * 0.05, '#7fc4e0')
   } else {
-    s += R(w * 0.74, h * 0.2, w * 0.15, h * 0.62)
-    s += R(-w * 0.03, h * 0.62, w * 0.3, h * 0.22)
-    s += R(w * 0.3, h * 0.36, w * 0.07, h * 0.1, '#bfe3f2')
+    s += R(w * 0.9, h * 0.36, w * 0.12, h * 0.4)
+    s += R(-w * 0.03, h * 0.66, w * 0.16, h * 0.16)
+    s += R(w * 0.2, h * 0.37, w * 0.05, h * 0.08, '#7fc4e0')
   }
+  s += '</g>'
   // hatching
-  const hx = tall ? w * 0.06 : w * 0.56, hy = tall ? h * 0.5 : h * 0.68, hw = tall ? w * 0.3 : w * 0.13, hh = tall ? h * 0.1 : h * 0.17
-  s += '<g stroke="#2b2b30" stroke-width="1" opacity=".55">'
+  const hx = tall ? -w * 0.02 : w * 0.8, hy = tall ? h * 0.52 : h * 0.7, hw = tall ? w * 0.2 : w * 0.08, hh = tall ? h * 0.06 : h * 0.1
+  s += '<g stroke="#2b2b30" stroke-width="1" opacity=".16">'
   for (let y = 0; y <= hh; y += 7) s += `<path d="M${hx.toFixed(0)} ${(hy + y).toFixed(1)}h${hw.toFixed(0)}"/>`
   return s + '</g></svg>'
 }
@@ -116,6 +118,7 @@ export function createSky(svg: SVGSVGElement, onBirth: (word: string) => void) {
   const focus = { x: 0, y: 0 }
 
   const compact = window.innerWidth < 640
+  svg.classList.toggle('sky-compact', compact)
   const sim = forceSimulation<Node>([])
     .force('link', forceLink<Node, Link>([]).distance(105).strength(0.05))
     .force('charge', forceManyBody<Node>().strength(compact ? -70 : -160).distanceMax(700))
@@ -283,8 +286,13 @@ export function createSky(svg: SVGSVGElement, onBirth: (word: string) => void) {
     if (active && !reduce) {
       kT = Math.min(Math.max(k * 1.25, w < 640 ? 1.5 : 1.8), Math.max(1.9, k * 1.25))
       // lean a little toward the star we came from, so the line stays in frame
-      const fx = last ? active.x! * 0.75 + last.x! * 0.25 : active.x!
-      const fy = last ? active.y! * 0.75 + last.y! * 0.25 : active.y!
+      const fx = last ? (active.x! + last.x!) / 2 : active.x!
+      const fy = last ? (active.y! + last.y!) / 2 : active.y!
+      if (last) {
+        // zoom out just enough that both ends of the line fit in the free area
+        const fit = Math.min((w - (w < 640 ? 90 : 220)) / (Math.abs(active.x! - last.x!) + 1), (availH - 90) / (Math.abs(active.y! - last.y!) + 1))
+        kT = Math.max(k, Math.min(kT, fit))
+      }
       focus.x += (fx - focus.x) * (1 - Math.exp(-dt / 260))
       focus.y += (fy - focus.y) * (1 - Math.exp(-dt / 260))
       xT = w / 2 - focus.x * kT
@@ -385,7 +393,7 @@ export function createSky(svg: SVGSVGElement, onBirth: (word: string) => void) {
       window.removeEventListener('resize', onResize)
       if (bgUrl) URL.revokeObjectURL(bgUrl)
       svg.style.backgroundImage = ''
-      svg.classList.remove('sky-root', 'sky-speaking', 'sky-hide0', 'sky-hide1', 'sky-hide2')
+      svg.classList.remove('sky-root', 'sky-compact', 'sky-speaking', 'sky-hide0', 'sky-hide1', 'sky-hide2')
       svg.innerHTML = ''
     },
   }

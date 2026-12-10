@@ -237,10 +237,7 @@ function Scene3({ beat }: { beat: number }) {
         <path d="M171 62q9 6 18 0" />
       </g>
       <Table x={40} y={92} rows={ROWS} hi={beat >= 2 ? 0 : undefined} delay={0.15} />
-      <g className="st-pop" style={d(1.0)}>
-        <path d="M22 58H112L128 88" fill="none" stroke={INK} strokeWidth="1" opacity=".5" />
-      </g>
-      <Label x={22} y={52} t="a Supabase table" delay={1.0} fill={INK} />
+      <Label x={40} y={82} t="a Supabase table" delay={1.0} fill={INK} size={9.5} />
     </svg>
   )
 }
@@ -291,7 +288,7 @@ function Scene4({ beat }: { beat: number }) {
           <Chip x={40} y={236} t="i" delay={0.3} />
           <Chip x={76} y={236} t="see" delay={0.4} />
           <Chip x={132} y={236} t="the" delay={0.5} />
-          <g transform="translate(296 186)">
+          <g transform="translate(312 200)">
             <g className="st-dice">
               <rect width="34" height="34" rx="5" fill={WHITE} stroke={INK} strokeWidth="1.5" />
               {[[9, 9], [25, 9], [17, 17], [9, 25], [25, 25]].map(([x, y]) => <circle key={`${x}${y}`} cx={x} cy={y} r="2.6" fill={INK} />)}
@@ -319,11 +316,13 @@ function Scene5({ beat }: { beat: number }) {
     )
   }
   const pts: [number, number][] = [[46, -190], [100, -246], [166, -214], [224, -268], [294, -232], [318, -168]]
-  const dots: [number, number][] = [[30, -270], [150, -282], [262, -160], [200, -150], [92, -146], [336, -276], [128, -60], [250, -40], [330, 30], [236, 60], [280, 100], [206, 20]]
+  const dots: [number, number][] = [[30, -270], [150, -282], [262, -160], [200, -150], [92, -146], [336, -276], [330, 30], [236, 60], [280, 100], [206, 20]]
   const up = beat >= 2
   return (
     <svg viewBox="0 0 360 300" className="st-svg st-clip">
       <Defs />
+      <clipPath id="st-frame"><rect x="-40" y="0" width="440" height="300" /></clipPath>
+      <g clipPath="url(#st-frame)">
       <g className="st-tilt" style={{ transform: up ? 'translateY(300px)' : 'translateY(0px)' }}>
         {dots.map(([x, y], i) => <circle key={i} cx={x} cy={y} r={i % 3 ? 1.4 : 2} fill={INK} className="st-twinkle" style={d(i * 0.4)} />)}
         {up && <polyline points={pts.map((p) => p.join(',')).join(' ')} fill="none" stroke={CORAL} strokeWidth="1.5" strokeLinejoin="round" className="st-draw st-draw-long" pathLength={1} />}
@@ -342,6 +341,7 @@ function Scene5({ beat }: { beat: number }) {
         <Label x={176} y={62} t="GPU x 100,000" delay={1.3} fill={INK} />
         <g transform="translate(248 208) scale(.75)"><g className="st-land" style={d(0.8)}><g className="st-bob"><Bot wave={beat >= 1} /></g></g></g>
         {beat === 1 && <Label x={286} y={198} t="no GPU" anchor="middle" delay={0.2} fill={INK} />}
+      </g>
       </g>
       {up && (
         <g>
@@ -393,7 +393,7 @@ export function Story({ onDone }: { onDone: () => void }) {
   // Scene 1 carries a passive viewer along; later lines wait, then drift on.
   useEffect(() => {
     if (!done || last || reduced.current) return
-    const t = window.setTimeout(next, step.s === 0 ? 1900 : 6000)
+    const t = window.setTimeout(next, step.s === 0 ? 1600 : 6000)
     return () => window.clearTimeout(t)
   }, [done, last, step.s, i, next])
 
