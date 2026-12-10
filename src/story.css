@@ -99,7 +99,7 @@
 @keyframes st-blockx { from { transform: scaleX(0); } to { transform: none; } }
 @keyframes st-driftk { from { transform: translate(-3px, 2px); } to { transform: translate(5px, -4px); } }
 @keyframes st-credit { 0% { opacity: 0; } 25%, 70% { opacity: 1; } 100% { opacity: 0; } }
-@keyframes st-titlek { 0% { opacity: 0; transform: translateY(70px) scale(1.5); filter: blur(6px); } 22% { opacity: 1; filter: none; } 62% { opacity: 1; transform: translateY(64px) scale(1.62); } 100% { opacity: 1; transform: none; } }
+@keyframes st-titlek { 0% { opacity: 0; transform: scale(.86); filter: blur(6px); } 22% { opacity: 1; filter: none; } 62% { opacity: 1; transform: scale(1.06); } 100% { opacity: 1; transform: none; } }
 @keyframes st-ringk { from { transform: scale(.4); opacity: 1; } to { transform: scale(1.5); opacity: 0; } }
 @keyframes st-landk { from { opacity: 0; transform: translateY(-40px); } to { opacity: 1; transform: none; } }
 @keyframes st-dicek { 0% { opacity: 0; transform: translate(-60px, -110px) rotate(-540deg); } 25% { opacity: 1; } 100% { opacity: 1; transform: none; } }

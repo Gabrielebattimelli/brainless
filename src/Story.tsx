@@ -184,7 +184,7 @@ function Scene1({ beat }: { beat: number }) {
       <Hl x={82} y={214} t="the" delay={3.3} />
       {beat >= 1 && <Hl x={214} y={230} t="the" delay={0.7} />}
       {beat >= 1 && <Hl x={250} y={230} t="head" delay={1.2} ink />}
-      <g className="st-ptr" style={{ transform: beat >= 1 ? 'translate(268px, 238px)' : 'translate(98px, 222px)' }}>
+      <g className="st-ptr" style={{ transform: beat >= 1 ? 'translate(270px, 263px)' : 'translate(98px, 247px)' }}>
         <g className="st-pop" style={d(3.4)}>
           <circle r="13" fill="none" stroke={INK} strokeWidth="1.5" className="st-ring" />
           <circle r="2.4" fill={INK} />
@@ -323,7 +323,7 @@ function Scene5({ beat }: { beat: number }) {
       <Defs />
       <clipPath id="st-frame"><rect x="-40" y="0" width="440" height="300" /></clipPath>
       <g clipPath="url(#st-frame)">
-      <g className="st-tilt" style={{ transform: up ? 'translateY(300px)' : 'translateY(0px)' }}>
+      <g className="st-tilt" style={{ transform: up ? 'translateY(330px)' : 'translateY(0px)' }}>
         {dots.map(([x, y], i) => <circle key={i} cx={x} cy={y} r={i % 3 ? 1.4 : 2} fill={INK} className="st-twinkle" style={d(i * 0.4)} />)}
         {up && <polyline points={pts.map((p) => p.join(',')).join(' ')} fill="none" stroke={CORAL} strokeWidth="1.5" strokeLinejoin="round" className="st-draw st-draw-long" pathLength={1} />}
         {pts.map(([x, y], i) => <circle key={i} cx={x} cy={y} r="3.6" fill={INK} className="st-twinkle" style={d(i * 0.3)} />)}
