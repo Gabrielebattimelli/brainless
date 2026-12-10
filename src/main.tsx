@@ -11,7 +11,7 @@ import {
 import { QueryClient, QueryClientProvider, useMutation, useQuery } from '@tanstack/react-query'
 import { supabase, speak, type Row, type Spoken } from './supabase'
 import { createSky, type Sky } from './sky'
-import { Story } from './Story'
+import { Opener as Story } from './Opener'
 import * as sfx from './audio'
 import './styles.css'
 
