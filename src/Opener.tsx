@@ -2,16 +2,16 @@
 import { useEffect, useRef, useState } from 'react'
 import './opener.css'
 
-type Scene = { bg: 'ink' | 'grad' | 'paper'; ms: number; big?: string; words?: string; table?: boolean; title?: boolean }
+type Scene = { bg: 'ink' | 'grad' | 'paper'; ms: number; big?: string; words?: string; sub?: string; table?: boolean; title?: boolean }
 
 const SCENES: Scene[] = [
-  { bg: 'ink', ms: 900, big: '1948' },
-  { bg: 'grad', ms: 1350, words: 'A man makes a book talk.' },
-  { bg: 'paper', ms: 1500, table: true },
-  { bg: 'ink', ms: 650, big: 'NO GPU.' },
-  { bg: 'grad', ms: 650, big: 'NO BRAIN.' },
-  { bg: 'paper', ms: 900, big: 'JUST ROWS.' },
-  { bg: 'ink', ms: 1500, title: true },
+  { bg: 'ink', ms: 1400, big: '1948' },
+  { bg: 'grad', ms: 3000, words: 'A man makes a book talk.', sub: 'Claude Shannon picks a word, finds it on another page, and writes down the word that follows.' },
+  { bg: 'paper', ms: 3400, table: true },
+  { bg: 'ink', ms: 1100, big: 'NO GPU.' },
+  { bg: 'grad', ms: 1100, big: 'NO BRAIN.' },
+  { bg: 'paper', ms: 2400, big: 'JUST ROWS.', sub: 'This AI is that same table of counts, in a Supabase database.' },
+  { bg: 'ink', ms: 3000, title: true },
 ]
 const ROWS = [
   ['the', 'stars', '4'],
@@ -53,15 +53,17 @@ export function Opener({ onDone }: { onDone: () => void }) {
         {s.words && (
           <h1 className="op-words">
             {s.words.split(' ').map((w, k) => (
-              <span key={k} style={{ animationDelay: `${k * 120}ms` }}>{w}</span>
+              <span key={k} style={{ animationDelay: `${k * 200}ms` }}>{w}</span>
             ))}
           </h1>
         )}
+        {s.sub && <p className="op-sub">{s.sub}</p>}
         {s.table && (
           <div className="op-table">
             <p className="op-cap">He counts which word follows which</p>
+            <p className="op-head"><span>after</span><span>comes</span><span>times</span></p>
             {ROWS.map((r, k) => (
-              <div className={`op-row${k === 0 ? ' hot' : ''}`} key={k} style={{ animationDelay: `${150 + k * 170}ms` }}>
+              <div className={`op-row${k === 0 ? ' hot' : ''}`} key={k} style={{ animationDelay: `${350 + k * 380}ms` }}>
                 <span>{r[0]}</span>
                 <i>&rarr;</i>
                 <span>{r[1]}</span>
@@ -73,7 +75,7 @@ export function Opener({ onDone }: { onDone: () => void }) {
         {s.title && (
           <div className="op-title">
             <h1>Brainless</h1>
-            <p>An AI that is just a database table. Teach it.</p>
+            <p>Type a sentence. It learns it. Then it talks.</p>
           </div>
         )}
       </div>
